@@ -1,0 +1,14 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Task24Client.LoginWindow"
+        Title="Авторизация" Width="380" Height="320" CanResize="False"
+        WindowStartupLocation="CenterScreen">
+  <StackPanel Margin="28" Spacing="12" VerticalAlignment="Center">
+    <TextBlock Text="Вход в систему" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" />
+    <TextBox x:Name="LoginBox" Watermark="Логин" />
+    <TextBox x:Name="PassBox" Watermark="Пароль" PasswordChar="•" KeyDown="Pass_KeyDown" />
+    <Button x:Name="LoginBtn" Content="Войти" HorizontalAlignment="Stretch"
+            HorizontalContentAlignment="Center" Click="Login_Click" />
+    <TextBlock x:Name="ErrorText" Foreground="Red" TextWrapping="Wrap" />
+  </StackPanel>
+</Window>

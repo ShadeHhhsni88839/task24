@@ -1,0 +1,99 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Task24Client.MainWindow"
+        Title="Управление сотрудниками и абонентами" Width="1150" Height="700"
+        WindowStartupLocation="CenterScreen">
+  <DockPanel Margin="12">
+
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+      <Button DockPanel.Dock="Right" Content="Выйти" Click="Logout_Click" />
+      <TextBlock x:Name="UserText" FontWeight="Bold" FontSize="15" VerticalAlignment="Center" />
+    </DockPanel>
+
+    <TextBlock x:Name="StatusText" DockPanel.Dock="Bottom" Margin="0,8,0,0" TextWrapping="Wrap" />
+
+    <TabControl x:Name="Tabs">
+
+      <TabItem Header="Абоненты">
+        <Grid RowDefinitions="Auto,*,Auto" Margin="0,8,0,0">
+
+          <WrapPanel Grid.Row="0" Margin="0,0,0,8">
+            <TextBox x:Name="SearchLast" Watermark="Фамилия" Width="180" Margin="0,0,8,0" />
+            <TextBox x:Name="SearchFirst" Watermark="Имя" Width="160" Margin="0,0,8,0" />
+            <TextBox x:Name="SearchMiddle" Watermark="Отчество" Width="180" Margin="0,0,8,0" />
+            <Button Content="Найти" Click="SubSearch_Click" Margin="0,0,8,0" />
+            <Button Content="Сбросить" Click="SubReset_Click" />
+          </WrapPanel>
+
+          <DataGrid x:Name="SubGrid" Grid.Row="1" IsReadOnly="True" AutoGenerateColumns="False"
+                    SelectionMode="Single" GridLinesVisibility="All"
+                    SelectionChanged="SubGrid_SelectionChanged">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="ID" Binding="{Binding Id}" />
+              <DataGridTextColumn Header="Фамилия" Binding="{Binding LastName}" />
+              <DataGridTextColumn Header="Имя" Binding="{Binding FirstName}" />
+              <DataGridTextColumn Header="Отчество" Binding="{Binding MiddleName}" />
+              <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" />
+              <DataGridTextColumn Header="Адрес" Binding="{Binding Address}" Width="*" />
+              <DataGridTextColumn Header="Тариф" Binding="{Binding Tariff}" />
+              <DataGridTextColumn Header="Задолженность, ₽" Binding="{Binding Debt, StringFormat={}{0:F2}}" />
+            </DataGrid.Columns>
+          </DataGrid>
+
+          <StackPanel x:Name="SubEditPanel" Grid.Row="2" Margin="0,10,0,0" Spacing="8">
+            <WrapPanel>
+              <TextBox x:Name="SubLast" Watermark="Фамилия" Width="160" Margin="0,0,8,8" />
+              <TextBox x:Name="SubFirst" Watermark="Имя" Width="140" Margin="0,0,8,8" />
+              <TextBox x:Name="SubMiddle" Watermark="Отчество" Width="160" Margin="0,0,8,8" />
+              <TextBox x:Name="SubPhone" Watermark="Телефон (+79...)" Width="170" Margin="0,0,8,8" />
+              <TextBox x:Name="SubAddress" Watermark="Адрес проживания" Width="320" Margin="0,0,8,8" />
+              <TextBox x:Name="SubTariff" Watermark="Тариф" Width="140" Margin="0,0,8,8" />
+              <TextBox x:Name="SubDebt" Watermark="Задолженность" Width="140" Margin="0,0,8,8" />
+            </WrapPanel>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Content="Добавить" Click="SubAdd_Click" />
+              <Button Content="Сохранить изменения" Click="SubUpdate_Click" />
+              <Button Content="Удалить" Click="SubDelete_Click" />
+              <Button Content="Очистить форму" Click="SubClear_Click" />
+            </StackPanel>
+          </StackPanel>
+        </Grid>
+      </TabItem>
+
+      <TabItem x:Name="EmployeesTab" Header="Сотрудники">
+        <Grid RowDefinitions="*,Auto" Margin="0,8,0,0">
+
+          <DataGrid x:Name="EmpGrid" Grid.Row="0" IsReadOnly="True" AutoGenerateColumns="False"
+                    SelectionMode="Single" GridLinesVisibility="All"
+                    SelectionChanged="EmpGrid_SelectionChanged">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Шифр" Binding="{Binding Code}" />
+              <DataGridTextColumn Header="Фамилия" Binding="{Binding LastName}" Width="*" />
+              <DataGridTextColumn Header="Имя" Binding="{Binding FirstName}" Width="*" />
+              <DataGridTextColumn Header="Отчество" Binding="{Binding MiddleName}" Width="*" />
+              <DataGridTextColumn Header="Логин" Binding="{Binding Login}" Width="*" />
+            </DataGrid.Columns>
+          </DataGrid>
+
+          <StackPanel Grid.Row="1" Margin="0,10,0,0" Spacing="8">
+            <WrapPanel>
+              <TextBox x:Name="EmpCode" Watermark="Шифр (E003)" Width="110" Margin="0,0,8,8" />
+              <TextBox x:Name="EmpLast" Watermark="Фамилия" Width="160" Margin="0,0,8,8" />
+              <TextBox x:Name="EmpFirst" Watermark="Имя" Width="140" Margin="0,0,8,8" />
+              <TextBox x:Name="EmpMiddle" Watermark="Отчество" Width="160" Margin="0,0,8,8" />
+              <TextBox x:Name="EmpLogin" Watermark="Логин" Width="140" Margin="0,0,8,8" />
+              <TextBox x:Name="EmpPass" Watermark="Пароль (пусто = не менять)" Width="210" PasswordChar="•" Margin="0,0,8,8" />
+            </WrapPanel>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Content="Добавить" Click="EmpAdd_Click" />
+              <Button Content="Сохранить изменения" Click="EmpUpdate_Click" />
+              <Button Content="Удалить" Click="EmpDelete_Click" />
+              <Button Content="Очистить форму" Click="EmpClear_Click" />
+            </StackPanel>
+          </StackPanel>
+        </Grid>
+      </TabItem>
+
+    </TabControl>
+  </DockPanel>
+</Window>
